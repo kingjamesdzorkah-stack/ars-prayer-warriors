@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARS Prayer Warriors</title>
+  <style>
+    :root {
+      --primary-color: #4CAF50;
+      --secondary-color: #388E3C;
+      --background-color: #121212;
+      --card-background: #1E1E1E;
+      --text-color: #FFFFFF;
+      --subtle-text: #B0B0B0;
+      --accent-color: #FFC107;
+      --button-hover-bg: rgba(255, 255, 255, 0.1);
+      --border-color: #444444;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden; /* Prevent horizontal scroll */
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 450px;
+      min-height: 100vh; /* Ensure it takes full viewport height */
+      background-color: var(--background-color);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      position: relative; /* For absolute positioning of elements like toast */
+      overflow: hidden; /* Hide overflow content */
+    }
+
+    .header {
+      background-color: var(--secondary-color);
+      color: var(--text-color);
+      padding: 20px;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: 600;
+      border-bottom: 3px solid var(--primary-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .content {
+      flex-grow: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* Center content vertically */
+      text-align: center;
+    }
+
+    .logo-container {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .app-logo {
+      max-width: 150px;
+      height: auto;
+      border-radius: 10px;
+      border: 3px solid var(--primary-color);
+    }
+
+    .login-form, .dashboard {
+      width: 100%;
+      background-color: var(--card-background);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      margin-top: 20px;
+    }
+
+    .login-form h2, .dashboard h2 {
+      margin-top: 0;
+      color: var(--primary-color);
+      font-size: 1.8em;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 400;
+      color: var(--subtle-text);
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"] {
+      width: calc(100% - 20px); /* Account for padding */
+      padding: 12px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--card-background);
+      color: var(--text-color);
+      font-size: 1em;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .upload-section {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .upload-section label {
+      display: block;
+      margin-bottom: 15px;
+      font-weight: 400;
+      color: var(--subtle-text);
+    }
+
+    .upload-button {
+      background-color: var(--accent-color);
+      color: var(--background-color);
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      display: inline-block; /* Needed for transform */
+    }
+
+    .upload-button:hover {
+      background-color: #e0a800; /* Darker accent */
+      transform: translateY(-2px);
+    }
+
+    #logoPreview {
+      margin-top: 15px;
+      max-width: 100px;
+      height: auto;
+      border-radius: 5px;
+      border: 2px solid var(--primary-color);
+      display: none; /* Hidden by default */
+    }
+
+    .btn {
+      background-color: var(--primary-color);
+      color: var(--text-color);
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    .dashboard .btn {
+      margin-top: 15px;
+      font-size: 1em;
+      padding: 12px 20px;
+    }
+
+    .dashboard .btn.whatsapp {
+      background-color: #25D366; /* WhatsApp green */
+    }
+
+    .dashboard .btn.whatsapp:hover {
+      background-color: #128C7E;
+    }
+
+    .dashboard .btn.admin {
+      background-color: var(--accent-color);
+      color: var(--background-color);
+    }
+
+    .dashboard .btn.admin:hover {
+      background-color: #e0a800;
+    }
+
+    /* Toast Notification */
+    .toast {
+      visibility: hidden;
+      min-width: 250px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 10px;
+      padding: 16px;
+      position: fixed;
+      z-index: 1001;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1em;
+      opacity: 0;
+      transition: visibility 0s, opacity 0.5s ease, bottom 0.5s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      visibility: visible;
+      opacity: 1;
+      bottom: 40px; /* Slightly higher when shown */
+    }
+
+    .toast.error {
+      background-color: #f44336; /* Red for errors */
+    }
+
+    .toast.success {
+      background-color: #4CAF50; /* Green for success */
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 480px) {
+      .app-container {
+        box-shadow: none; /* Remove shadow on smaller screens */
+        min-height: 100vh;
+      }
+      .header {
+        font-size: 1.3em;
+        padding: 15px;
+      }
+      .content {
+        padding: 15px;
+      }
+      .login-form, .dashboard {
+        padding: 20px;
+      }
+      .btn {
+        padding: 12px 25px;
+        font-size: 1em;
+      }
+      .toast {
+        width: 85%;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      ARS Prayer Warriors
+    </div>
+    <div class="content">
+      <div class="logo-container">
+        <img id="appLogo" class="app-logo" src="https://via.placeholder.com/150" alt="App Logo">
+      </div>
+      <div class="login-form">
+        <h2>Login</h2>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password">
+        </div>
+        <button class="btn" onclick="showToast('Logged in!')">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast show ' + type;
+      setTimeout(() => { toast.className = 'toast'; }, 3000);
+    }
+  </script>
+</body>
+  </html>
